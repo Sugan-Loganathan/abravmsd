@@ -1,0 +1,52 @@
+<odoo>
+    <record id="view_fleet_vehicle_form_service_billing" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.service.billing</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Header with the manual action button -->
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_mark_as_serviced"
+                            type="object"
+                            string="Mark as Serviced"
+                            class="btn-primary"
+                            confirm="This resets the service tracking baseline and removes any pending auto-generated draft bill for this vehicle. Continue?"/>
+                </header>
+            </xpath>
+
+            <!-- Smart button showing pending auto-generated bills -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_pending_service_bills"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-file-text-o"
+                        invisible="pending_service_bill_count == 0">
+                    <field name="pending_service_bill_count" widget="statinfo" string="Pending Bills"/>
+                </button>
+            </xpath>
+
+            <!-- New configuration / tracking tab -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Service Billing" name="service_billing">
+                    <group>
+                        <group string="Configuration">
+                            <field name="service_interval_km"/>
+                            <field name="estimated_service_cost"/>
+                            <field name="service_vendor_id" required="1"/>
+                        </group>
+                        <group string="Tracking">
+                            <field name="odometer" readonly="1"/>
+                            <field name="last_service_odometer" readonly="1"/>
+                            <field name="last_service_date" readonly="1"/>
+                            <field name="needs_service" readonly="1" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
